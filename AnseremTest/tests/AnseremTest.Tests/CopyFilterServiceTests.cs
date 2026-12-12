@@ -148,6 +148,7 @@ public class CopyFilterServiceTests
     {
         var email = new Email
         {
+            From = "sender@x.com",
             To = "w.petrov@alfa.com",
             Copy = null,
             Title = "Hi",
