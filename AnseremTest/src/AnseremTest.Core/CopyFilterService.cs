@@ -71,7 +71,7 @@ public sealed class CopyFilterService
 
         // 1) Exception branch: any exception address present in To/Copy suppresses
         //    substitution and strips substitution addresses from Copy.
-        var hasException = to.Concat(copy).Any(address => _exceptions.Contains(address));
+        var hasException = to.Concat(copy).Any(_exceptions.Contains);
         if (hasException)
         {
             var filtered = copy
