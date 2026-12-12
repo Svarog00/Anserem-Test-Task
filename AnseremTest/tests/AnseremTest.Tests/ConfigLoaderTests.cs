@@ -13,7 +13,9 @@ public class ConfigLoaderTests
           "domainRules": [
             { "domain": "alfa.com", "addresses": [ "v.vladislavovich@alfa.com" ] }
           ],
-          "exceptions": [ "i.ivanov@tbank.ru" ]
+          "exceptions": [
+            { "domain": "tbank.ru", "addresses": [ "i.ivanov@tbank.ru" ] }
+          ]
         }
         """;
 
@@ -22,7 +24,9 @@ public class ConfigLoaderTests
         Assert.Single(config.DomainRules);
         Assert.Equal("alfa.com", config.DomainRules[0].Domain);
         Assert.Equal(new[] { "v.vladislavovich@alfa.com" }, config.DomainRules[0].Addresses);
-        Assert.Equal(new[] { "i.ivanov@tbank.ru" }, config.Exceptions);
+        Assert.Single(config.Exceptions);
+        Assert.Equal("tbank.ru", config.Exceptions[0].Domain);
+        Assert.Equal(new[] { "i.ivanov@tbank.ru" }, config.Exceptions[0].Addresses);
     }
 
     [Fact]
@@ -52,6 +56,22 @@ public class ConfigLoaderTests
     public void Parse_Throws_WhenDomainRuleHasEmptyDomain()
     {
         const string json = """{ "domainRules": [ { "domain": "", "addresses": [ "a@x.com" ] } ] }""";
+
+        Assert.Throws<InvalidDataException>(() => ConfigLoader.Parse(json));
+    }
+
+    [Fact]
+    public void Parse_Throws_WhenExceptionHasNoAddresses()
+    {
+        const string json = """{ "exceptions": [ { "domain": "x.com", "addresses": [] } ] }""";
+
+        Assert.Throws<InvalidDataException>(() => ConfigLoader.Parse(json));
+    }
+
+    [Fact]
+    public void Parse_Throws_WhenExceptionHasEmptyDomain()
+    {
+        const string json = """{ "exceptions": [ { "domain": "", "addresses": [ "a@x.com" ] } ] }""";
 
         Assert.Throws<InvalidDataException>(() => ConfigLoader.Parse(json));
     }
