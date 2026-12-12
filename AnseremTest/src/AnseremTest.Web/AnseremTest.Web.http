@@ -1,0 +1,15 @@
+@AnseremTest.Web_HostAddress = http://localhost:5096
+
+### Applies the Copy filling/filtering rule (Example 1 from the assignment).
+POST {{AnseremTest.Web_HostAddress}}/api/copy-filter
+Content-Type: application/json
+
+{
+  "from": "sender@x.com",
+  "to": "q.qweshnikov@batut.com; w.petrov@alfa.com;",
+  "copy": "f.patit@buisness.com",
+  "title": "Example",
+  "body": "Example"
+}
+
+###
