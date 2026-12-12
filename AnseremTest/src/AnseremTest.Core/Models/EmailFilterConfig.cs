@@ -13,6 +13,9 @@ public sealed class EmailFilterConfig
     /// </summary>
     public List<SubstitutionRule> DomainRules { get; set; } = new();
 
-    /// <summary>Addresses that suppress substitution ("Список исключений").</summary>
-    public List<string> Exceptions { get; set; } = new();
+    /// <summary>
+    /// Per-domain exception rules ("Список исключений"). When any address from an
+    /// exception rule is present in To or Copy, substitution is suppressed.
+    /// </summary>
+    public List<ExceptionRule> Exceptions { get; set; } = new();
 }

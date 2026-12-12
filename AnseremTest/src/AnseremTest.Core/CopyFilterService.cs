@@ -43,7 +43,10 @@ public sealed class CopyFilterService
         }
 
         _exceptions = new HashSet<string>(
-            config.Exceptions.Where(a => !string.IsNullOrWhiteSpace(a)).Select(a => a.Trim()),
+            config.Exceptions
+                .SelectMany(e => e.Addresses)
+                .Where(a => !string.IsNullOrWhiteSpace(a))
+                .Select(a => a.Trim()),
             StringComparer.OrdinalIgnoreCase);
 
         _allSubstitutionAddresses = new HashSet<string>(

@@ -21,7 +21,11 @@ public class CopyFilterServiceTests
                 Addresses = { "t.tbankovich@tbank.ru", "v.veronickovna@tbank.ru" }
             }
         },
-        Exceptions = { "i.ivanov@tbank.ru", "t.kogni@acl.com" }
+        Exceptions =
+        {
+            new ExceptionRule { Domain = "tbank.ru", Addresses = { "i.ivanov@tbank.ru" } },
+            new ExceptionRule { Domain = "acl.com", Addresses = { "t.kogni@acl.com" } }
+        }
     };
 
     private static Email Apply(string? to, string? copy)
@@ -53,8 +57,8 @@ public class CopyFilterServiceTests
     public void Example3_RemovesSubstitutionAddresses_WhenExceptionPresent()
     {
         var result = Apply(
-            "t.kogni@acl.com; i.ivanov@tbank.ru;",
-            "e.gras@tbank.ru; t.tbankovich@tbank.ru; v.veronickovna@tbank.ru;");
+            to: "t.kogni@acl.com; i.ivanov@tbank.ru;",
+            copy: "e.gras@tbank.ru; t.tbankovich@tbank.ru; v.veronickovna@tbank.ru;");
 
         Assert.Equal("t.kogni@acl.com; i.ivanov@tbank.ru;", result.To);
         Assert.Equal("e.gras@tbank.ru", result.Copy);

@@ -61,7 +61,7 @@ public static class ConfigLoader
     private static void Validate(EmailFilterConfig config)
     {
         config.DomainRules ??= new List<SubstitutionRule>();
-        config.Exceptions ??= new List<string>();
+        config.Exceptions ??= new List<ExceptionRule>();
 
         foreach (var rule in config.DomainRules)
         {
@@ -71,6 +71,16 @@ public static class ConfigLoader
             if (rule.Addresses is null || rule.Addresses.Count == 0)
                 throw new InvalidDataException(
                     $"Domain rule '{rule.Domain}' must define at least one substitution address.");
+        }
+
+        foreach (var exception in config.Exceptions)
+        {
+            if (string.IsNullOrWhiteSpace(exception.Domain))
+                throw new InvalidDataException("Each exception entry must define a non-empty 'domain'.");
+
+            if (exception.Addresses is null || exception.Addresses.Count == 0)
+                throw new InvalidDataException(
+                    $"Exception entry '{exception.Domain}' must define at least one address.");
         }
     }
 }
