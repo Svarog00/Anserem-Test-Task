@@ -1,0 +1,16 @@
+{
+  "domainRules": [
+    {
+      "domain": "alfa.com",
+      "addresses": [ "v.vladislavovich@alfa.com" ]
+    },
+    {
+      "domain": "tbank.ru",
+      "addresses": [ "t.tbankovich@tbank.ru", "v.veronickovna@tbank.ru" ]
+    }
+  ],
+  "exceptions": [
+    "i.ivanov@tbank.ru",
+    "t.kogni@acl.com"
+  ]
+}
