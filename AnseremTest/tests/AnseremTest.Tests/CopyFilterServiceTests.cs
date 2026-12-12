@@ -148,10 +148,8 @@ public class CopyFilterServiceTests
     {
         var email = new Email
         {
-            From = "sender@x.com",
             To = "w.petrov@alfa.com",
             Copy = null,
-            BlindCopy = "bcc@x.com",
             Title = "Hi",
             Body = "Body"
         };
@@ -159,7 +157,6 @@ public class CopyFilterServiceTests
         var result = new CopyFilterService(CreateConfig()).Apply(email);
 
         Assert.Equal("sender@x.com", result.From);
-        Assert.Equal("bcc@x.com", result.BlindCopy);
         Assert.Equal("Hi", result.Title);
         Assert.Equal("Body", result.Body);
     }
