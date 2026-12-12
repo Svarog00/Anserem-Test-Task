@@ -1,5 +1,8 @@
 # План: добавление веб-сервиса (ASP.NET Core Web API) к консольной реализации
 
+> **Статус:** реализовано. Проект [`src/AnseremTest.Web`](../src/AnseremTest.Web) добавлен в
+> решение, интеграционные тесты проходят. См. раздел «Веб-сервис» в [`README.md`](../README.md).
+
 ## 1. Цель
 
 Дополнить существующее решение (консольное приложение + библиотека `AnseremTest.Core`)
@@ -58,7 +61,6 @@ src/AnseremTest.Web/
   "from": "sender@x.com",
   "to": "q.qweshnikov@batut.com; w.petrov@alfa.com;",
   "copy": "f.patit@buisness.com",
-  "blindCopy": null,
   "title": "Hi",
   "body": "Body"
 }
@@ -71,7 +73,6 @@ src/AnseremTest.Web/
   "from": "sender@x.com",
   "to": "q.qweshnikov@batut.com; w.petrov@alfa.com;",
   "copy": "f.patit@buisness.com; v.vladislavovich@alfa.com;",
-  "blindCopy": null,
   "title": "Hi",
   "body": "Body"
 }

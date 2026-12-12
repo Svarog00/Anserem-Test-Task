@@ -13,7 +13,8 @@
 |--------|-----------|
 | `src/AnseremTest.Core` | Чистая библиотека: модели, парсер/форматтер адресов и бизнес-логика фильтрации. Без ввода-вывода, полностью покрыта тестами. |
 | `src/AnseremTest.Console` | Консольное приложение: загружает `config.json`, читает поля `To`/`Copy` из stdin, печатает результат. |
-| `tests/AnseremTest.Tests` | Модульные тесты (xUnit). |
+| `src/AnseremTest.Web` | Веб-сервис (ASP.NET Core Web API): эндпоинт `POST /api/copy-filter`, Swagger UI, загружает ту же конфигурацию правил. |
+| `tests/AnseremTest.Tests` | Модульные и интеграционные тесты (xUnit + `WebApplicationFactory`). |
 
 ## Бизнес-правила
 
@@ -86,6 +87,54 @@ echo "w.petrov@alfa.com" > input.txt
 echo "f.patit@buisness.com" >> input.txt
 dotnet run --project src/AnseremTest.Console < input.txt
 ```
+
+## Веб-сервис
+
+Дополнительно к консольному приложению реализован веб-сервис на **ASP.NET Core Web API**
+(проект [`src/AnseremTest.Web`](src/AnseremTest.Web)). Он использует ту же библиотеку
+[`AnseremTest.Core`](src/AnseremTest.Core) и ту же бизнес-логику, что и консольное приложение —
+дублирования правил нет. Веб-слой — тонкий адаптер «HTTP ⇄ домен».
+
+### Запуск
+
+```bash
+dotnet run --project src/AnseremTest.Web
+```
+
+- Swagger UI: `http://localhost:5096/swagger`
+- Эндпоинт: `POST http://localhost:5096/api/copy-filter`
+
+### Эндпоинт `POST /api/copy-filter`
+
+Принимает письмо в формате JSON (поля [`Email`](src/AnseremTest.Core/Models/Email.cs)) и
+возвращает письмо с обработанным полем `Copy`. Поле `To` переформатируется, но состав его
+адресов не меняется. Пустое или невалидное тело запроса возвращает `400 Bad Request`.
+
+Пример запроса (первый пример из задания):
+
+```bash
+curl -X POST http://localhost:5096/api/copy-filter \
+  -H "Content-Type: application/json" \
+  -d '{"to":"q.qweshnikov@batut.com; w.petrov@alfa.com;","copy":"f.patit@buisness.com"}'
+```
+
+Ответ:
+
+```json
+{
+  "from": null,
+  "to": "q.qweshnikov@batut.com; w.petrov@alfa.com;",
+  "copy": "f.patit@buisness.com; v.vladislavovich@alfa.com;",
+  "title": null,
+  "body": null
+}
+```
+
+Правила подстановки и исключений берутся из [`config.json`](src/AnseremTest.Web/config.json).
+Путь к файлу можно переопределить настройкой `CopyFilter:ConfigPath` (в `appsettings.json`,
+переменной окружения или аргументом командной строки). Файл правил загружается один раз при
+старте приложения, а [`CopyFilterService`](src/AnseremTest.Core/CopyFilterService.cs) регистрируется
+как singleton.
 
 ## Тесты
 
